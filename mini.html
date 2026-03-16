@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Quản Lý Nhân Viên</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="mini.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Quản Lý Nhân Viên</h1>
+    </header>
+
+    <section class="form-section">
+      <form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Họ và tên <span class="required">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Nhập họ và tên" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="vd: ten@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfBirth">Ngày sinh <span class="required">*</span></label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" />
+          </div>
+
+          <div class="form-group">
+            <label for="position">Chức vụ <span class="required">*</span></label>
+            <select id="position" name="position">
+              <option value="">-- Chọn chức vụ --</option>
+              <option value="Nhân viên">Nhân viên</option>
+              <option value="Trưởng nhóm">Trưởng nhóm</option>
+              <option value="Trưởng phòng">Trưởng phòng</option>
+              <option value="Giám đốc">Giám đốc</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Thêm Nhân Viên</button>
+          <button type="reset" class="btn btn-secondary">Nhập Lại</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Danh Sách Nhân Viên</h2>
+        <span class="badge">3 nhân viên</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Họ và tên</th>
+              <th>Email</th>
+              <th>Ngày sinh</th>
+              <th>Chức vụ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Nguyễn Văn A</td>
+              <td>a.nguyen@example.com</td>
+              <td>01/01/1995</td>
+              <td>Nhân viên</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Trần Thị B</td>
+              <td>b.tran@example.com</td>
+              <td>12/03/1993</td>
+              <td>Trưởng nhóm</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Lê Văn C</td>
+              <td>c.le@example.com</td>
+              <td>20/07/1990</td>
+              <td>Trưởng phòng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Tổng số nhân viên: 3</span>
+    </footer>
+  </div>
+  <script>
+function addEmployee(event) {
+  event.preventDefault();
+  // Lấy giá trị từ form
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const dateOfBirth = document.getElementById('dateOfBirth').value;
+  const position = document.getElementById('position').value;
+
+  // Validation
+  if (!fullName || !email || !dateOfBirth || !position) {
+    alert('Vui lòng điền đầy đủ thông tin.');
+    return;
+  }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    alert('Vui lòng nhập email hợp lệ.');
+    return;
+  }
+
+  // Thêm nhân viên vào danh sách (giả sử có một mảng employees để lưu trữ)
+  const newEmployee = {
+    id: Date.now(), // ID tự động tăng
+    fullName,
+    email,
+    dateOfBirth,
+    position
+  };
+  employees.push(newEmployee);
+
+  // Cập nhật bảng và footer
+  renderEmployeeTable();
+  updateEmployeeCount();
+
+  // Reset form
+  event.target.reset();
+}
+
+function renderEmployeeTable() {
+  const tbody = document.querySelector('table tbody');
+  tbody.innerHTML = ''; // Xóa nội dung cũ
+  employees.forEach(employee => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${employee.id}</td>
+      <td>${employee.fullName}</td>
+      <td>${employee.email}</td>
+      <td>${new Date(employee.dateOfBirth).toLocaleDateString('vi-VN')}</td>
+      <td>${employee.position}</td>
+      <td>
+        <button class="edit-btn">Sửa</button>
+        <button class="delete-btn">Xóa</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function editEmployee(employeeId) {
+  const employee = employees.find(emp => emp.id === employeeId);
+  if (employee) {
+    // Điền thông tin vào form
+    document.getElementById('fullName').value = employee.fullName;
+    document.getElementById('email').value = employee.email;
+    document.getElementById('dateOfBirth').value = employee.dateOfBirth;
+    document.getElementById('position').value = employee.position;
+
+    // Đổi tiêu đề và nút
+    document.querySelector('.form-section h2').textContent = 'Chỉnh Sửa Nhân Viên';
+    document.querySelector('.form-actions .btn-primary').textContent = 'Cập Nhật';
+    document.querySelector('.form-actions .btn-secondary').style.display = 'inline-block';
+
+    // Scroll lên form
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Lưu ID nhân viên đang chỉnh sửa (có thể dùng một biến toàn cục)
+    currentEditingEmployeeId = employeeId;
+  }
+}
+
+function deleteEmployee(employeeId) {
+  const employee = employees.find(emp => emp.id === employeeId);
+  if (employee) {
+    if (confirm(`Bạn có chắc muốn xóa nhân viên "${employee.fullName}"?`)) {
+      // Xóa nhân viên khỏi mảng
+      employees = employees.filter(emp => emp.id !== employeeId);
+
+      // Cập nhật bảng và footer
+      renderEmployeeTable();
+      updateEmployeeCount();
+
+      // Nếu đang sửa nhân viên bị xóa, reset form
+      if (currentEditingEmployeeId === employeeId) {
+        resetFormToAddMode();
+      }
+    }
+  }
+}
+
+function resetFormToAddMode() {
+  document.querySelector('.form-section h2').textContent = 'Thêm Nhân Viên Mới';
+  document.querySelector('.form-actions .btn-primary').textContent = 'Thêm Nhân Viên';
+  document.querySelector('.form-actions .btn-secondary').style.display = 'none';
+  currentEditingEmployeeId = null;
+}
+
+function updateEmployeeCount() {
+  const count = employees.length;
+    document.querySelector('.table-header .badge').textContent = `${count} nhân viên`;
+    document.getElementById('totalCount').textContent = count;
+}
+  </script>
+
+</body>
+
+</html>

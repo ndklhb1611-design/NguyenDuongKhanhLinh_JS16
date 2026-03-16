@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Todo List</h1>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Nhập công việc..." />
+        <button>Thêm</button>
+      </div>
+
+      <ul id="taskList">
+        <li>Quét nhà</li>
+        <li>Giặt quần áo</li>
+      </ul>
+    </div>
+    <script>
+        //Hiển thị danh sách công việc
+        let listTask = ['Rửa bát','Trồng rau'];
+        let content = document.getElementById('taskList');
+        listTask.forEach(function(task){
+            let li = document.createElement('li');
+            li.textContent = task;
+            content.appendChild(li);
+        })
+        //Thêm công việc mới
+        let addList = document.addEventListener
+        ('click',function(event){
+            if(event.target.tagName === 'BUTTON'){
+                let input = document.getElementById('taskInput');
+                let newTask = input.value.trim();
+                if(newTask){
+                    listTask.push(newTask);
+                    let li = document.createElement('li');
+                    li.textContent = newTask;
+                    content.appendChild(li);
+                    input.value = '';
+                }
+             }
+        });
+        //Xóa công việc
+        content.addEventListener('click',function(event){
+            if(event.target.tagName === 'LI'){
+                let taskText = event.target.textContent;
+                listTask = listTask.filter(task => task !== taskText);
+                content.removeChild(event.target);
+             }
+        });
+        //Sửa công việc
+        content.addEventListener('click',function(event){
+            if(event.target.tagName === 'LI'){
+                let currentText = event.target.textContent;
+                let newText = prompt('Nhập công việc mới:', currentText);
+                if(newText && newText.trim() !== ''){
+                    let index = listTask.indexOf(currentText);
+                    if(index !== -1){
+                        listTask[index] = newText.trim();
+                        event.target.textContent = newText.trim();
+                    }
+                }
+            }
+        });
+    </script>
+  </body>
+</html>

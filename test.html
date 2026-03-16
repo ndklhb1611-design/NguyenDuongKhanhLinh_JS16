@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Todo List</h1>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Nhập công việc..." />
+        <button>Thêm</button>
+      </div>
+
+      <ul id="taskList">
+        <li>Quét nhà</li>
+        <li>Giặt quần áo</li>
+      </ul>
+    </div>
+    <script>
+        //Hiển thị danh sách công việc
+        let listTask = ['Rửa bát','Trồng rau'];
+        let content = document.getElementById('taskList');
+        listTask.forEach(function(task){
+            let li = document.createElement('li');
+            li.textContent = task;
+            content.appendChild(li);
+        })
+        //Thêm công việc mới
+        let addList = document.addEventListener('click',function(){
+            let valueInput = document.getElementById('taskInput').value;
+            if(valueInput !== ''){
+                let li = document.createElement('li');
+                li.textContent = valueInput;
+                content.appendChild(li);
+                document.getElementById('taskInput').value = '';
+              }
+        })
+    </script>
+  </body>
+</html>
